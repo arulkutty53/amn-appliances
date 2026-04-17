@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A M N Appliances - Professional Bill</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 20px; background-color: #fff; }
+        .bill-box { 
+            border: 2px solid #000; 
+            padding: 20px; 
+            max-width: 800px; 
+            margin: auto; 
+            min-height: 850px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .shop-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 15px; margin-bottom: 20px; }
+        .shop-name { font-size: 32px; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+        .shop-address { font-size: 16px; font-weight: bold; margin: 8px 0; color: #333; }
+        .shop-detail { font-size: 14px; margin: 3px 0; font-weight: bold; }
+
+        .customer-section { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .customer-info { width: 60%; }
+        .bill-info { width: 35%; text-align: right; }
+        
+        .input-row { margin-bottom: 8px; display: flex; align-items: center; }
+        .input-row label { font-weight: bold; min-width: 120px; font-size: 14px; }
+        .input-row input { border: none; border-bottom: 1px dashed #000; flex-grow: 1; padding: 2px 5px; outline: none; background: transparent; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; flex-grow: 1; }
+        th, td { border: 1px solid #000; padding: 12px; font-size: 15px; }
+        th { background-color: #f2f2f2; }
+        td { height: 35px; vertical-align: middle; }
+        
+        .price-input, .qty-input { width: 100%; border: none; text-align: center; outline: none; background: transparent; font-size: 16px; font-weight: bold; }
+        .desc-input { width: 100%; border: none; outline: none; background: transparent; font-size: 15px; }
+
+        .motto-section { text-align: center; font-weight: bold; font-style: italic; margin-top: 20px; font-size: 16px; color: #333; }
+        
+        .footer-section { display: flex; justify-content: space-between; margin-top: 20px; align-items: flex-end; }
+        .terms { font-size: 12px; font-style: italic; width: 60%; line-height: 1.5; }
+        .signature-area { text-align: center; width: 40%; }
+        .signature { border-top: 1px solid #000; padding-top: 5px; font-weight: bold; margin-top: 40px; }
+
+        .no-print-btns { text-align: center; margin-top: 20px; padding-bottom: 50px; }
+        .btn { padding: 12px 25px; cursor: pointer; border: none; border-radius: 6px; color: white; font-weight: bold; margin: 5px; font-size: 15px; }
+        .btn-add { background-color: #007bff; }
+        .btn-print { background-color: #28a745; }
+
+        @media print {
+            .no-print-btns { display: none; }
+            body { padding: 0; }
+            .bill-box { border: 2px solid #000; width: 100%; max-width: 100%; min-height: 95vh; }
+            input { border-bottom: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bill-box">
+    <div class="shop-header">
+        <div class="shop-name">A M N Appliances</div>
+        <div class="shop-address">SF.No.396/2, Sri Mahavishnu Nagar, TIRUPUR. 641603</div>
+        <div class="shop-detail">All Kind of AC, Fridge, Washing Machine Service & Repairs</div>
+        <div class="shop-detail">Contact: +91 93452 66553 / 89038 77553</div>
+    </div>
+
+    <div class="customer-section">
+        <div class="customer-info">
+            <div class="input-row"><label>Customer Name:</label> <input type="text" placeholder="வாடிக்கையாளர் பெயர்"></div>
+            <div class="input-row"><label>Contact No:</label> <input type="text" placeholder="போன் எண்"></div>
+        </div>
+        <div class="bill-info">
+            <div class="input-row"><label>Date:</label> <input type="text" id="dateInput"></div>
+            <div class="input-row"><label>Bill No:</label> <input type="text" id="billNoInput"></div>
+        </div>
+    </div>
+
+    <table id="billTable">
+        <thead>
+            <tr>
+                <th style="width: 10%;">S.No</th>
+                <th style="width: 50%;">Description of Service / Parts</th>
+                <th style="width: 15%;">Qty</th>
+                <th style="width: 25%;">Amount (₹)</th>
+            </tr>
+        </thead>
+        <tbody id="billBody">
+            <tr>
+                <td style="text-align: center;">1</td>
+                <td><input type="text" class="desc-input" placeholder="Service Details"></td>
+                <td><input type="number" class="qty-input" value="1" oninput="calc()"></td>
+                <td><input type="number" class="price-input" value="0" oninput="calc()"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr style="font-weight: bold; font-size: 18px;">
+                <td colspan="3" style="text-align: right; border: 1px solid #000; padding: 10px;">Grand Total (மொத்தம்):</td>
+                <td id="grandTotal" style="text-align: center; border: 1px solid #000; background-color: #f9f9f9;">₹ 0</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="motto-section">
+        " PROMPT SERVICE IS OUR MOTTO "
+    </div>
+
+    <div class="footer-section">
+        <div class="terms">
+            <strong>Terms & Conditions:</strong><br>
+            * Service Warranty: 30 Days Only.<br>
+            * Spare parts charges are extra as per actuals.<br>
+            * மிக்க நன்றி! மீண்டும் வருக!
+        </div>
+        <div class="signature-area">
+            For <strong>A M N Appliances</strong>
+            <div class="signature">Authorized Signature</div>
+        </div>
+    </div>
+</div>
+
+<div class="no-print-btns">
+    <button class="btn btn-add" onclick="addRow()">+ புதிய வரிசையைச் சேர் (Add Line)</button>
+    <button class="btn btn-print" onclick="printBill()">பிரிண்ட் எடுக்க / PDF சேமிக்க</button>
+</div>
+
+<script>
+    // இன்றைய தேதியை அமைக்க
+    const today = new Date();
+    document.getElementById('dateInput').value = today.getDate() + '/' + (today.getMonth()+1) + '/' + today.getFullYear();
+
+    // பில் எண்ணை நிர்வகிக்க (LocalStorage பயன்படுத்துகிறது)
+    let currentBillNo = localStorage.getItem('amn_bill_no') || 1001;
+    document.getElementById('billNoInput').value = currentBillNo;
+
+    function calc() {
+        let total = 0;
+        let prices = document.querySelectorAll(".price-input");
+        let qtys = document.querySelectorAll(".qty-input");
+        prices.forEach((p, i) => {
+            total += (parseFloat(p.value) || 0) * (parseFloat(qtys[i].value) || 0);
+        });
+        document.getElementById("grandTotal").innerText = "₹ " + total;
+    }
+
+    function addRow() {
+        let table = document.getElementById("billBody");
+        let rowCount = table.rows.length + 1;
+        let row = table.insertRow();
+        row.innerHTML = `
+            <td style="text-align: center;">${rowCount}</td>
+            <td><input type="text" class="desc-input"></td>
+            <td><input type="number" class="qty-input" value="1" oninput="calc()"></td>
+            <td><input type="number" class="price-input" value="0" oninput="calc()"></td>
+        `;
+    }
+
+    function printBill() {
+        // பிரிண்ட் எடுத்த பிறகு பில் எண்ணை 1 அதிகரிக்க
+        let nextBillNo = parseInt(document.getElementById('billNoInput').value) + 1;
+        localStorage.setItem('amn_bill_no', nextBillNo);
+        
+        window.print();
+        
+        // பிரிண்ட் விண்டோ மூடிய பிறகு திரையில் எண்ணை மாற்ற
+        setTimeout(() => {
+            document.getElementById('billNoInput').value = nextBillNo;
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
